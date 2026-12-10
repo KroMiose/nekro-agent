@@ -99,6 +99,23 @@ BUILTIN_REGISTRY: list[McpRegistryItem] = [
         ],
         tags=["preset", "stdio", "db"],
     ),
+    McpRegistryItem(
+        id="floo",
+        name="Floo",
+        description="Floo - build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP.",
+        icon="cloud",
+        type=McpServerType.http,
+        url="https://api.getfloo.com/mcp",
+        headers={"Authorization": "Bearer ${FLOO_KEY}"},
+        env_keys=[
+            McpEnvKeyDef(
+                key="FLOO_KEY",
+                description="Floo API key, sent as the Authorization: Bearer header",
+                required=True,
+            ),
+        ],
+        tags=["preset", "http", "remote", "deploy"],
+    ),
     # ── 空白传输类型模板（从零开始） ──
     McpRegistryItem(
         id="blank-stdio",
